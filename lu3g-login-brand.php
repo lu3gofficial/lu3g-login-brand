@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       LU3G Login Brand
  * Description:       Schermata di accesso a wp-admin nello stile LU3G, verifica in due passaggi (app di autenticazione con QR code) e, a scelta, lo stile LU3G in tutta la bacheca di WordPress.
- * Version:           1.8.0
+ * Version:           1.8.1
  * Author:            LU3G
  * Author URI:        https://lu3g.it/
  * Plugin URI:        https://github.com/lu3gofficial/lu3g-login-brand
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class LU3G_Login_Brand {
 
 	const OPT     = 'lu3g_login_brand';
-	const VERSION = '1.8.0';
+	const VERSION = '1.8.1';
 	const PAGE    = 'lu3g-login-brand';
 
 	/** @var string Hook della pagina delle impostazioni (dipende dal menu in cui finisce). */

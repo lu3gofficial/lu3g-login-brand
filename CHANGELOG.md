@@ -1,5 +1,16 @@
 # Registro delle modifiche
 
+## 1.8.1
+- **Menu laterale "blocco bianco"** (stile LU3G della bacheca, scelto tra tre proposte):
+  - intestazione con logo LU3G, nome del sito e "Pannello", separata da una riga;
+  - voce attiva e il suo sottomenu in un unico blocco bianco arrotondato dentro la colonna, voce del sottomenu attiva
+    su grigio chiaro, contatori neri;
+  - etichette di gruppo "Contenuti" e "Sistema" al posto dei separatori di WordPress (gli altri separatori restano righe);
+  - i sottomenu a comparsa partono dal bordo del menu.
+- Corretto: con WordPress 7.2 le icone del menu (ora SVG che prendono il colore del testo) restavano bianche sul fondo
+  bianco della voce attiva; anche le icone a immagine (es. LU3G) diventano nere nel blocco.
+- Corretto: il sottomenu della voce attiva sporgeva oltre il bordo del menu.
+
 ## 1.8.0
 - **Verifica in due passaggi.** Ogni utente la attiva dal profilo: QR code (generato nella pagina da `assets/qr.js`,
   scritto per il plugin, nessun servizio esterno) o chiave da scrivere a mano, primo codice per confermare, 10 codici di
