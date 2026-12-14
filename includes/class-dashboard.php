@@ -24,6 +24,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class LU3G_Login_Dashboard {
 
+	/** Larghezza del menu laterale aperto (WordPress: 160px). */
+	const WIDTH = 190;
+
 	/** @var string File principale del plugin (per l'indirizzo dei font). */
 	private static $file = '';
 
@@ -139,7 +142,8 @@ final class LU3G_Login_Dashboard {
 		$block = '#fafafa';   // blocco della voce attiva
 		$soft  = '#e4e4e7';   // voce del sottomenu attiva
 		$mid   = '#52525b';   // testo delle altre voci del sottomenu nel blocco
-		$wide  = '@media screen and (min-width:783px){';
+		$wide  = '@media screen and (min-width:961px){';   // sotto i 961px WordPress chiude da solo il menu a icone
+		$w     = self::WIDTH;
 		$open  = 'body:not(.folded) ';
 
 		$css  = "#adminmenuback,#adminmenuwrap,#adminmenu{background:{$menu}}";
@@ -173,24 +177,39 @@ final class LU3G_Login_Dashboard {
 		$css .= "#adminmenu li.wp-has-current-submenu .awaiting-mod,#adminmenu li.wp-has-current-submenu .update-plugins,#adminmenu li.current .update-plugins{background:{$on_acc};color:{$acc}}";
 		$css .= "#collapse-button{color:{$subtext}}#collapse-button:hover,#collapse-button:focus{color:{$bright}}";
 
-		// menu aperto, schermi larghi: voci arrotondate e blocco bianco
+		// menu aperto, schermi larghi: menu più largo, voci arrotondate e blocco bianco
 		$css .= $wide;
+		// larghezza: menu e tutto ciò che WordPress (e i plugin più comuni) allineano a 160px
+		$css .= "{$open}#adminmenuback,{$open}#adminmenuwrap,{$open}#adminmenu{width:{$w}px}";
+		$css .= "{$open}#wpcontent,{$open}#wpfooter{margin-left:{$w}px}";
+		$css .= "{$open}.interface-interface-skeleton{left:{$w}px}";                          // editor a blocchi
+		$css .= "{$open}.woocommerce-layout__header{width:calc(100% - {$w}px)}";              // WooCommerce
+		$css .= "{$open}.e-admin-top-bar{width:calc(100% - {$w}px)}";                         // barra di Elementor
 		$css .= "{$open}#adminmenu>li.menu-top{margin:1px 8px}";
 		$css .= "{$open}#adminmenu>li.menu-top>a.menu-top{border-radius:8px}";
 		$css .= "{$open}#adminmenu li.menu-top:hover{background:transparent}";
 		// i sottomenu a comparsa partono dal bordo del menu (le voci hanno 8px di margine)
-		$css .= "{$open}#adminmenu .wp-submenu{left:152px}";
-		$css .= "{$open}#adminmenu .wp-submenu{border-radius:8px}";
-		// blocco: voce attiva + sottomenu
-		$css .= "{$open}#adminmenu>li.wp-has-current-submenu,{$open}#adminmenu>li.current.menu-top{background:{$block};border-radius:10px;padding:3px;margin:4px 8px 8px}";
-		$css .= "{$open}#adminmenu>li.wp-has-current-submenu>a.wp-has-current-submenu,{$open}#adminmenu>li.current>a.menu-top{background:transparent;border-radius:7px}";
-		$css .= "{$open}#adminmenu .wp-has-current-submenu .wp-submenu,{$open}#adminmenu .wp-has-current-submenu.opensub .wp-submenu{position:relative;left:auto;top:auto;background:transparent;min-width:0;width:auto;margin:0;padding:2px 0 1px;border-radius:0;box-shadow:none}";
+		$css .= "{$open}#adminmenu .wp-submenu{left:" . ( $w - 8 ) . "px;border-radius:8px}";
+		// blocco: voce attiva + sottomenu. Selettori più forti delle regole di hover e di "opensub" (che WordPress aggiunge
+		// passando il mouse): prima il blocco perdeva il fondo bianco e testo e icona neri sparivano sul nero.
+		$li    = array( "{$open}#adminmenu>li.wp-has-current-submenu.menu-top", "{$open}#adminmenu>li.current.menu-top" );
+		$sel   = static function ( $suffix ) use ( $li ) {
+			return implode( ',', array_map( static function ( $x ) use ( $suffix ) { return $x . $suffix; }, $li ) );
+		};
+		$css .= $sel( '' ) . ',' . $sel( ':hover' ) . ',' . $sel( '.opensub' ) . "{background:{$block};border-radius:10px;padding:3px;margin:4px 8px 8px}";
+		$css .= $sel( '>a.menu-top' ) . ',' . $sel( ':hover>a.menu-top' ) . ',' . $sel( '.opensub>a.menu-top' ) . ',' . $sel( '>a.menu-top:focus' )
+			. "{color:{$on_acc};background:transparent;border-radius:7px}";
+		$css .= $sel( '>a.menu-top:hover' ) . "{background:#f0f0f1}";
+		$css .= $sel( ' div.wp-menu-image' ) . ',' . $sel( ' div.wp-menu-image:before' ) . ',' . $sel( ':hover div.wp-menu-image' ) . ',' . $sel( ':hover div.wp-menu-image:before' )
+			. ',' . $sel( '.opensub div.wp-menu-image' ) . ',' . $sel( '.opensub div.wp-menu-image:before' ) . "{color:{$on_acc}}";
+		$css .= $sel( ' .wp-submenu' ) . ',' . $sel( '.opensub .wp-submenu' ) . ',' . $sel( ':hover .wp-submenu' )
+			. '{position:relative;left:auto;top:auto;background:transparent;min-width:0;width:auto;margin:0;padding:2px 0 1px;border-radius:0;box-shadow:none}';
 		$css .= "{$open}#adminmenu .wp-has-current-submenu .wp-submenu .wp-submenu-head{display:none}";
 		$css .= "{$open}#adminmenu .wp-has-current-submenu .wp-submenu li{margin:1px 0}";
-		$css .= "{$open}#adminmenu .wp-has-current-submenu .wp-submenu a{color:{$mid};border-radius:7px;padding:6px 8px 6px 33px}";
-		$css .= "{$open}#adminmenu .wp-has-current-submenu .wp-submenu a:hover,{$open}#adminmenu .wp-has-current-submenu .wp-submenu a:focus{color:{$on_acc};background:#f0f0f1}";
-		$css .= "{$open}#adminmenu .wp-has-current-submenu .wp-submenu li.current a,{$open}#adminmenu .wp-has-current-submenu .wp-submenu li.current a:hover{color:{$on_acc};background:{$soft};font-weight:600}";
-		$css .= "{$open}#adminmenu .wp-has-current-submenu .wp-submenu a:focus-visible{box-shadow:0 0 0 2px {$on_acc};outline:0}";
+		$css .= $sel( ' .wp-submenu a' ) . "{color:{$mid};border-radius:7px;padding:6px 8px 6px 33px}";
+		$css .= $sel( ' .wp-submenu a:hover' ) . ',' . $sel( ' .wp-submenu a:focus' ) . "{color:{$on_acc};background:#f0f0f1}";
+		$css .= $sel( ' .wp-submenu li.current a' ) . ',' . $sel( ' .wp-submenu li.current a:hover' ) . "{color:{$on_acc};background:{$soft};font-weight:600}";
+		$css .= $sel( ' .wp-submenu a:focus-visible' ) . "{box-shadow:0 0 0 2px {$on_acc};outline:0}";
 		// etichette dei gruppi al posto dei separatori; gli altri separatori: riga sottile
 		$css .= "{$open}#adminmenu li.wp-menu-separator{height:1px;margin:10px 16px;background:{$line}}";
 		$css .= "{$open}#adminmenu li.wp-menu-separator .separator{display:none}";
@@ -217,7 +236,7 @@ final class LU3G_Login_Dashboard {
 			$css .= '.folded #adminmenu .lu3g-menu-logo__text{display:none}.folded #adminmenu li.lu3g-menu-logo img{width:24px;height:24px}';
 			// schermi stretti: il menu è un pannello che si apre dalla barra, l'intestazione non serve
 			$css .= '@media screen and (max-width:782px){#adminmenu li.lu3g-menu-logo{display:none}}';
-			$css .= '@media screen and (min-width:783px) and (max-width:960px){.auto-fold #adminmenu .lu3g-menu-logo__text{display:none}.auto-fold #adminmenu li.lu3g-menu-logo a{justify-content:center}}';
+			$css .= '@media screen and (min-width:783px) and (max-width:960px){.auto-fold #adminmenu .lu3g-menu-logo__text{display:none}.auto-fold #adminmenu li.lu3g-menu-logo{margin:10px 0 8px;padding-bottom:10px}.auto-fold #adminmenu li.lu3g-menu-logo a{justify-content:center;padding:4px 0}.auto-fold #adminmenu li.lu3g-menu-logo img{width:24px;height:24px}}';
 		}
 		return $css;
 	}
@@ -279,12 +298,31 @@ final class LU3G_Login_Dashboard {
 		$css .= '@keyframes lu3g-d-drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}';
 		// pagina che entra (mai nell'editor a blocchi, che ha elementi fissi propri)
 		$css .= "body:not(.block-editor-page) #wpbody-content>.wrap{animation:lu3g-d-in .4s {$e} backwards}";
-		// menu laterale: colori che sfumano, icona che si sposta appena, sottomenu a comparsa
-		$css .= '#adminmenu a,#adminmenu div.wp-menu-image:before{transition:color .2s ease,background-color .2s ease}';
-		$css .= "#adminmenu div.wp-menu-image{transition:transform .3s {$e}}#adminmenu li.menu-top:hover div.wp-menu-image{transform:translateX(2px)}";
-		$css .= "#adminmenu .wp-not-current-submenu.opensub .wp-submenu,#adminmenu .wp-not-current-submenu:hover .wp-submenu{animation:lu3g-d-pop .2s {$e}}";
+		// menu laterale (1.8.2):
+		// - colori e fondi che sfumano, icona e nome che si spostano appena al passaggio del mouse;
+		// - blocco della voce attiva che compare con un leggero ingrandimento, le sue voci che entrano una dopo l'altra;
+		// - etichette dei gruppi che compaiono, sottomenu a comparsa che scivolano dal bordo;
+		// - logo dell'intestazione che ruota appena, freccia di "Riduci menu" che gira.
+		$css .= '@keyframes lu3g-d-block{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}';
+		$css .= '@keyframes lu3g-d-fade{from{opacity:0}to{opacity:1}}';
+		$css .= '#adminmenu a,#adminmenu div.wp-menu-image,#adminmenu div.wp-menu-image:before{transition:color .2s ease,background-color .2s ease}';
+		$css .= "#adminmenu div.wp-menu-image,#adminmenu .wp-menu-name{transition:transform .3s {$e},color .2s ease}";
+		$css .= '#adminmenu li.menu-top:not(.wp-has-current-submenu):not(.current):hover div.wp-menu-image{transform:translateX(2px)}';
+		$css .= '#adminmenu li.menu-top:not(.wp-has-current-submenu):not(.current):hover .wp-menu-name{transform:translateX(3px)}';
+		$css .= "#adminmenu .wp-not-current-submenu.opensub .wp-submenu,#adminmenu .wp-not-current-submenu:hover .wp-submenu{animation:lu3g-d-pop .22s {$e}}";
+		$css .= '@media screen and (min-width:961px){';
+		$css .= "body:not(.folded) #adminmenu>li.wp-has-current-submenu.menu-top,body:not(.folded) #adminmenu>li.current.menu-top{transform-origin:top center;animation:lu3g-d-block .4s {$e} backwards}";
+		$css .= "body:not(.folded) #adminmenu .wp-has-current-submenu .wp-submenu li{animation:lu3g-d-pop .35s {$e} backwards}";
+		for ( $i = 1; $i <= 8; $i++ ) {
+			$css .= 'body:not(.folded) #adminmenu .wp-has-current-submenu .wp-submenu li:nth-child(' . $i . '){animation-delay:' . ( 0.08 + 0.04 * $i ) . 's}';
+		}
+		$css .= "body:not(.folded) #adminmenu .wp-has-current-submenu .wp-submenu a{transition:background-color .15s ease,color .15s ease,padding-left .25s {$e}}";
+		$css .= 'body:not(.folded) #adminmenu .wp-has-current-submenu .wp-submenu li:not(.current) a:hover{padding-left:37px}';
+		$css .= 'body:not(.folded) #adminmenu li.lu3g-sep:before{animation:lu3g-d-fade .6s ease .2s backwards}';
+		$css .= '}';
 		$css .= "#adminmenu li.lu3g-menu-logo img{transition:transform .5s {$e}}#adminmenu li.lu3g-menu-logo a:hover img{transform:rotate(-8deg) scale(1.05)}";
-		$css .= "#adminmenu .wp-has-current-submenu .wp-submenu a{transition:background-color .15s ease,color .15s ease}";
+		$css .= "#collapse-button .collapse-button-icon:after,#collapse-button .collapse-button-icon{transition:transform .3s {$e}}";
+		$css .= '#collapse-button:hover .collapse-button-icon{transform:translateX(-2px)}.folded #collapse-button:hover .collapse-button-icon{transform:translateX(2px)}';
 		// barra in alto: menu a tendina che scendono
 		$css .= "#wpadminbar .menupop.hover>.ab-sub-wrapper,#wpadminbar.nojs .menupop:hover>.ab-sub-wrapper{animation:lu3g-d-drop .2s {$e}}";
 		// pulsanti: colore che sfuma e pressione al clic

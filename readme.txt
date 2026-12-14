@@ -1,5 +1,5 @@
 === LU3G Login Brand ===
-Versione: 1.8.1
+Versione: 1.8.2
 Richiede: WordPress 6.0+, PHP 7.4+
 
 Schermata di accesso a wp-admin nello stile LU3G ("Tema LU3G", come report.lu3g.com), verifica in due passaggi con

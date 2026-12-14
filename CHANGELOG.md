@@ -1,5 +1,18 @@
 # Registro delle modifiche
 
+## 1.8.2
+- Corretto: passando il mouse sul blocco bianco della voce attiva il fondo spariva (vinceva la regola dell'hover delle
+  altre voci) e testo e icona neri non si vedevano più sul nero. Ora il blocco resta bianco anche in hover e con lo stato
+  "opensub" che WordPress aggiunge dopo una breve sosta; la voce in hover diventa grigio chiaro.
+- Menu laterale più largo: 190px invece di 160px (solo con lo stile LU3G acceso e il menu aperto, da 961px in su).
+  Si allineano anche il contenuto, il piè di pagina, l'editor a blocchi (fuori dal tutto schermo), la barra di
+  WooCommerce e quella di Elementor.
+- Animazioni del menu (con "Animazioni nella bacheca", mai con "riduci animazioni"): blocco della voce attiva che compare
+  con un leggero ingrandimento e le sue voci che entrano una dopo l'altra; icona e nome che si spostano appena al
+  passaggio del mouse; voci del sottomenu che rientrano in hover; etichette dei gruppi che compaiono; sottomenu a comparsa
+  che scivolano dal bordo; freccia di "Riduci menu" che si muove.
+- Tra 783px e 960px (menu chiuso a icone da WordPress) l'intestazione mostra solo il logo, più piccolo.
+
 ## 1.8.1
 - **Menu laterale "blocco bianco"** (stile LU3G della bacheca, scelto tra tre proposte):
   - intestazione con logo LU3G, nome del sito e "Pannello", separata da una riga;
