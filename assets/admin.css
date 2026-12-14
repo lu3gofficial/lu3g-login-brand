@@ -352,3 +352,11 @@
 	.lu3g-admin * { transition: none !important; }
 	.lu3g-admin .button.lu3g-btn--primary.is-saving::after { animation: none; }
 }
+
+/* Sicurezza (1.8.0): ruoli per cui la verifica in due passaggi è obbligatoria */
+.lu3g-tfa { margin-top: 14px; }
+.lu3g-tfa__roles { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 6px 0 10px; }
+.lu3g-check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.lu3g-tfa__sos { margin-top: 8px; }
+.lu3g-tfa__sos summary { cursor: pointer; font-weight: 600; }
+.lu3g-tfa__sos code { font-size: 12px; }

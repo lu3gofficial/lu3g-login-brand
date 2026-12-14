@@ -1,5 +1,28 @@
 # Registro delle modifiche
 
+## 1.8.0
+- **Verifica in due passaggi.** Ogni utente la attiva dal profilo: QR code (generato nella pagina da `assets/qr.js`,
+  scritto per il plugin, nessun servizio esterno) o chiave da scrivere a mano, primo codice per confermare, 10 codici di
+  recupero da usare una volta (copia / scarica). All'accesso, dopo la password, la schermata di accesso LU3G chiede il
+  codice a 6 cifre (pagina `wp-login.php?action=lu3g_2fa`, stesso stile), con "Ricordami" e la pagina di destinazione
+  di prima.
+  - Codici TOTP standard (RFC 6238, verificati con i vettori ufficiali): Google Authenticator, Microsoft Authenticator,
+    Authy, 1Password… Ogni codice vale una volta; tolleranza di ±30 secondi.
+  - Segreto salvato cifrato (AES-256-GCM con i sali di wp-config.php); codici di recupero salvati come hash.
+  - Dopo la password l'accesso appena creato (cookie e sessione) si annulla finché il codice non è giusto; gli altri
+    plugin legati all'accesso partono solo dopo il codice. 10 minuti e 5 tentativi per passaggio; 10 errori in 15
+    minuti bloccano l'utente per 15 minuti. XML-RPC con la sola password bloccato per chi ha la verifica attiva.
+  - Menu LU3G → Accesso → Sicurezza: interruttore generale, obbligatoria per i ruoli scelti (chi non l'ha attivata
+    resta sul profilo finché non la attiva), quanti utenti l'hanno attiva. Colonna "Due passaggi" in Utenti; un
+    amministratore la spegne a un altro utente dal suo profilo. Emergenza: `define( 'LU3G_2FA_OFF', true );`.
+- **Stile LU3G in tutta la bacheca** (prima "Colori in tutta la bacheca"), spento di serie: menu e barra come
+  report.lu3g.com, voci del menu a pillola, voce attiva bianca, logo LU3G in cima al menu (si può spegnere), font DM Sans.
+  Corretto: i pulsanti principali con il focus avevano il testo scuro sul fondo nero.
+- **Tolto l'aspetto "Colori del sito"** con "Analizza il sito": resta solo il Tema LU3G (i siti che usavano l'altro
+  aspetto passano al Tema LU3G). Tolti anche il riquadro "Firma LU3G" e `assets/admin.js`.
+- **Impostazioni sotto il menu LU3G** (LU3G Hub → Accesso), come gli altri plugin LU3G; senza LU3G Hub voce di menu
+  "Accesso LU3G". Il vecchio indirizzo Impostazioni → Accesso LU3G porta alla pagina nuova.
+
 ## 1.7.4
 - `includes/class-updater.php` ora è generato dal modello comune di [lu3g-updater](https://github.com/lu3gofficial/lu3g-updater) (1.0.0), a partire dal nuovo file `.lu3g-updater`. Rispetto a prima l'updater aggiunge da sé il link "Controlla aggiornamenti" nella pagina Plugin, quindi è stato tolto da `action_links()` del plugin (resta il link Impostazioni).
 - Release avviabile anche da GitHub, senza computer: *Actions → Release → Run workflow* sul branch `main`. Il tag lo crea l'automazione dalla `Version` del plugin, e si ferma se quella versione è già pubblicata.

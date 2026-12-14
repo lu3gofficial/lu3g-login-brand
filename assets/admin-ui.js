@@ -1,5 +1,5 @@
 /* LU3G Login Brand – interfaccia della pagina delle impostazioni.
-   - Aspetto: i due riquadri cambiano le schede visibili e l'anteprima.
+   - Dalla 1.8.0 c'è un solo aspetto (Tema LU3G): i rami per "Colori del sito" restano inattivi.
    - Anteprima: titolo, pulsante, loghi, colori e font si aggiornano mentre si modificano i campi.
    - Font: select con ricerca su tutti i Google Fonts (assets/data/google-fonts.json), filtro per categoria, tastiera
      (frecce, Invio, Esc). Nell'anteprima il font si carica da Google solo qui, in wp-admin: la pagina di accesso usa
@@ -100,6 +100,8 @@
 
 		// bacheca: miniatura con i colori del menu, della voce attiva e dei pulsanti (gli stessi di includes/class-dashboard.php)
 		$('#lu3g-dashbox').hidden = !(field('dashboard') && field('dashboard').checked);
+		// sicurezza: ruoli e note visibili solo con la verifica in due passaggi accesa
+		if ($('#lu3g-tfa')) $('#lu3g-tfa').hidden = !(field('tfa') && field('tfa').checked);
 		var dash = $('#lu3g-dash');
 		if (layout === 'sito') {
 			var dbg = field('bg').value, dacc = field('accent').value;

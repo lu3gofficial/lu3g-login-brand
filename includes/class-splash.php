@@ -97,13 +97,12 @@ final class LU3G_Login_Splash {
 	}
 
 	public static function css( array $o, $style ) {
-		$report = 'report' === $o['layout'];
-		$bg     = $report ? LU3G_Login_Report::PAPER : $o['bg'];
-		$line   = $report ? LU3G_Login_Report::INK : $o['accent'];
-		$logo   = $report ? LU3G_Login_Brand::lu3g_logo( 'light' ) : $o['logo'];
-		$logo   = 0 === strpos( (string) $logo, 'data:' ) ? $logo : esc_url( $logo );
-		$w      = $report ? 64 : 200;   // area del logo: quadrata per LU3G, larga per i loghi dei siti
-		$h      = $report ? 64 : 80;
+		// colori e logo del Tema LU3G (dalla 1.8.0 l'unico aspetto)
+		$bg     = LU3G_Login_Report::PAPER;
+		$line   = LU3G_Login_Report::INK;
+		$logo   = LU3G_Login_Brand::lu3g_logo( 'light' );
+		$w      = 64;
+		$h      = 64;
 		$e      = 'cubic-bezier(.22,1,.36,1)';
 		$glow   = self::rgba( $line, '.35' );
 
@@ -133,11 +132,11 @@ final class LU3G_Login_Splash {
 				break;
 
 			case 'anello':
-				$ring = $report ? 104 : 140;
+				$ring = 104;
 				$css .= '@keyframes lu3g-s-spin{to{transform:rotate(360deg)}}';
 				$css .= ".lu3g-splash__fx{width:{$ring}px;height:{$ring}px;border-radius:50%;border:2px solid " . self::rgba( $line, '.15' ) . ";border-top-color:{$line};"
 					. 'animation:lu3g-s-fade-in .3s ease both,lu3g-s-spin .8s linear infinite}';
-				$css .= ".lu3g-splash__logo{width:" . ( $report ? 48 : 90 ) . "px;height:" . ( $report ? 48 : 60 ) . "px;animation:lu3g-s-in .5s {$e} both}";
+				$css .= ".lu3g-splash__logo{width:" . 48 . "px;height:" . 48 . "px;animation:lu3g-s-in .5s {$e} both}";
 				$out  = 'lu3g-s-out .5s ease 1.4s forwards';
 				break;
 
@@ -169,7 +168,7 @@ final class LU3G_Login_Splash {
 			case 'scansione':
 				// una fascia che scorre sopra il logo, visibile solo dentro la sua forma (maschera): scura sui loghi chiari,
 				// chiara sui loghi scuri
-				$light = $report || 'dark' !== ( $o['logo_tone'] ?? 'light' );
+				$light = true;
 				$band  = $light ? self::rgba( $bg, '.7' ) : 'rgba(255,255,255,.85)';
 				$css  .= '@keyframes lu3g-s-scan{from{background-position:150% 0}to{background-position:-50% 0}}';
 				$css  .= ".lu3g-splash__fx{position:relative;z-index:1;width:{$w}px;height:{$h}px;background:linear-gradient(105deg,transparent 35%,{$band} 50%,transparent 65%) 150% 0/250% 100% no-repeat;"
@@ -180,7 +179,7 @@ final class LU3G_Login_Splash {
 				break;
 
 			default: // linea
-				$bar  = $report ? 120 : 160;
+				$bar  = 120;
 				$css .= '@keyframes lu3g-s-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}';
 				$css .= ".lu3g-splash__fx{width:{$bar}px;height:2px;margin-top:" . ( $h + 48 ) . "px;border-radius:2px;background:{$line};transform-origin:left center;"
 					. "animation:lu3g-s-bar 1.1s {$e} .1s both}";

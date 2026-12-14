@@ -38,6 +38,7 @@ final class LU3G_Login_Report {
 			'resetpass'    => 'Nuova password',
 			'register'     => 'Crea un account',
 			'confirmaction' => 'Conferma',
+			'lu3g_2fa'     => 'Verifica in due passaggi',
 		);
 		return $titles[ $action ] ?? ( $o['title'] ? $o['title'] : 'Accedi al sito' );
 	}
@@ -161,6 +162,15 @@ final class LU3G_Login_Report {
 		$css .= "body.login #nav a,body.login #backtoblog a,body.login .privacy-policy-page-link a{color:{$ink};text-decoration:none}";
 		$css .= 'body.lu3g-js #nav,body.lu3g-js #backtoblog,body.lu3g-js .privacy-policy-page-link{display:none}';
 		$css .= 'body.login .language-switcher,body.login .lu3g-firma{display:none}';
+
+		// pagina "Verifica in due passaggi" (includes/class-2fa.php): codice grande e leggibile
+		$css .= "body.login .lu3g-2fa-intro{margin:0;color:{$mut};font-size:13px;line-height:1.5}";
+		$css .= "body.login input.lu3g-code{font-size:22px;letter-spacing:.3em;text-align:center;font-variant-numeric:tabular-nums}";
+		$css .= "body.login input.lu3g-code[inputmode=\"text\"]{letter-spacing:.08em;font-size:18px}";
+		$css .= "body.login .lu3g-2fa-alt{margin:-8px 0 0}";
+		$css .= "body.login .lu3g-2fa-alt .button-link{padding:0;background:none;border:0;color:{$lab};font-size:12px;text-decoration:underline;cursor:pointer}";
+		$css .= "body.login .lu3g-2fa-alt .button-link:hover{color:{$ink}}";
+		$css .= "body.login .lu3g-2fa-alt .button-link:focus-visible{outline:3px solid {$mut};outline-offset:3px;box-shadow:none}";
 
 		// messaggi ed errori
 		$css .= "body.login .message,body.login .notice,body.login .success,body.login #login_error{margin:0 0 20px;padding:12px 14px;background:{$sur};"

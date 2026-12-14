@@ -1,0 +1,60 @@
+/* LU3G Login Brand – riquadro "Verifica in due passaggi" nel profilo utente (stile LU3G: card chiara, pastiglia di stato). */
+.lu3g-2fa {
+	max-width: 760px;
+	margin: 24px 0 32px;
+	padding: 24px;
+	background: #fff;
+	border: 1px solid #e4e4e7;
+	border-radius: 14px;
+	box-shadow: 0 1px 2px rgba(9, 9, 11, .04);
+	scroll-margin-top: 48px;
+}
+.lu3g-2fa h2 { margin: 0 0 4px; padding: 0; font-size: 17px; }
+.lu3g-2fa h3 { margin: 14px 0 6px; font-size: 14px; }
+.lu3g-2fa p { margin: 0 0 8px; }
+.lu3g-2fa__head { display: flex; align-items: flex-start; gap: 14px; }
+.lu3g-2fa__head > div { flex: 1; }
+.lu3g-2fa__head p { color: #52525b; }
+.lu3g-2fa__icon {
+	flex: 0 0 auto;
+	width: 40px;
+	height: 40px;
+	border-radius: 10px;
+	background: #09090b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23fafafa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='11' x='3' y='11' rx='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E") center/20px no-repeat;
+}
+.lu3g-2fa__pill {
+	flex: 0 0 auto;
+	padding: 4px 12px;
+	border-radius: 999px;
+	background: #f4f4f5;
+	color: #52525b;
+	font-size: 12px;
+	font-weight: 600;
+}
+.lu3g-2fa__pill.is-on { background: #dcfce7; color: #166534; }
+.lu3g-2fa__body { margin-top: 16px; padding-top: 16px; border-top: 1px solid #f4f4f5; }
+.lu3g-2fa__steps { margin: 0 0 14px 18px; color: #3f3f46; }
+.lu3g-2fa__steps li { margin-bottom: 4px; }
+.lu3g-2fa__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
+.lu3g-2fa__row label { flex-basis: 100%; font-weight: 600; }
+.lu3g-2fa__code { font-size: 18px !important; letter-spacing: .2em; font-variant-numeric: tabular-nums; max-width: 220px; }
+.lu3g-2fa__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.lu3g-2fa .button.lu3g-2fa__danger { color: #b91c1c; border-color: #fca5a5; }
+.lu3g-2fa .button.lu3g-2fa__danger:hover { color: #991b1b; border-color: #b91c1c; }
+.lu3g-2fa__warn { color: #b45309; font-weight: 600; }
+.lu3g-2fa__panel { margin-top: 16px; padding-top: 16px; border-top: 1px solid #f4f4f5; }
+.lu3g-2fa__setup { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.lu3g-2fa__qr { flex: 0 0 auto; padding: 8px; background: #fff; border: 1px solid #e4e4e7; border-radius: 12px; line-height: 0; }
+.lu3g-2fa__qr svg { display: block; width: 200px; height: 200px; }
+.lu3g-2fa__setup-text { flex: 1 1 280px; }
+.lu3g-2fa__setup-text h3:first-child { margin-top: 0; }
+.lu3g-2fa__key { display: inline-block; padding: 6px 10px; font-size: 14px; letter-spacing: .08em; word-break: break-all; background: #f4f4f5; border-radius: 6px; }
+.lu3g-2fa__codes { display: grid; grid-template-columns: repeat(2, minmax(0, 180px)); gap: 6px 24px; margin: 12px 0 4px 20px; }
+.lu3g-2fa__codes code { font-size: 14px; letter-spacing: .06em; background: none; padding: 0; }
+.lu3g-2fa__msg { min-height: 1.4em; margin: 10px 0 0; font-weight: 600; color: #166534; }
+.lu3g-2fa__msg.is-bad { color: #b91c1c; }
+.lu3g-2fa .button.is-busy { opacity: .6; cursor: progress; }
+@media (max-width: 600px) {
+	.lu3g-2fa { padding: 18px; }
+	.lu3g-2fa__codes { grid-template-columns: 1fr; }
+}
